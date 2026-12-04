@@ -20,18 +20,18 @@ export default function Shell({ children, title }: { children: (me: Me) => React
   const role = me.active_context!.role; const nav = NAV[role] ?? [];
   return (
     <div className="min-h-screen lg:flex">
-      <aside className="hidden lg:flex w-64 flex-col gap-1 bg-navy text-white p-4">
-        <div className="flex items-center gap-3 mb-6"><img src="/icon.svg" alt="" width={40} height={40} /><span className="font-heading text-xl font-extrabold">مُعلّمي</span></div>
-        {nav.map(n => <Link key={n.href} href={n.href} className={`flex items-center gap-3 min-h-tap px-4 rounded-control ${path === n.href ? "bg-primary" : "hover:bg-white/10"}`}><n.Icon size={20} />{n.label}</Link>)}
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col gap-1 bg-navy text-white p-4 sticky top-0 h-screen overflow-y-auto">
+        <div className="flex items-center gap-3 mb-6 px-2"><img src="/icon.svg" alt="" width={36} height={36} /><span className="font-heading text-xl font-extrabold">مُعلّمي</span></div>
+        {nav.map(n => <Link key={n.href} href={n.href} className={`flex items-center gap-3 min-h-tap px-4 rounded-control text-sm font-bold transition ${path === n.href ? "bg-primary shadow-2" : "text-white/80 hover:bg-white/10 hover:text-white"}`}><n.Icon size={19} />{n.label}</Link>)}
       </aside>
       <div className="flex-1 pb-24 lg:pb-0">
-        <header className="flex items-center justify-between gap-3 px-5 py-4 bg-surface border-b border-border">
-          <h1 className="text-xl font-extrabold">{title}</h1>
+        <header className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-surface/95 backdrop-blur border-b border-border sticky top-0 z-20">
+          <h1 className="text-lg sm:text-xl font-extrabold">{title}</h1>
           <div className="flex items-center gap-3 text-sm"><span className="text-muted hidden sm:inline">{me.user.full_name} · {ROLE_AR[role]}{me.active_context!.tenant_name ? ` · ${me.active_context!.tenant_name}` : ""}</span>
             {me.contexts.length > 1 && <Link href="/choose-context" className="btn-ghost min-h-0 py-2 px-3 text-sm">تبديل</Link>}
             <button aria-label="خروج" className="btn-ghost min-h-0 py-2 px-3" onClick={async () => { await api("auth/logout", { method: "POST" }); r.replace("/login"); }}><LogOut size={18} /></button></div>
         </header>
-        <main className="p-5 max-w-5xl mx-auto">{children(me)}</main>
+        <main className="px-4 sm:px-6 py-6 max-w-6xl mx-auto">{children(me)}</main>
       </div>
       <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-surface border-t border-border flex justify-around">
         {nav.map(n => <Link key={n.href} href={n.href} className={`flex flex-col items-center justify-center min-h-[56px] flex-1 text-xs ${path === n.href ? "text-primary font-bold" : "text-muted"}`}><n.Icon size={22} />{n.label}</Link>)}

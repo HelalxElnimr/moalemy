@@ -1,7 +1,7 @@
 @import "./tokens.css";
 @tailwind base; @tailwind components; @tailwind utilities;
-body { font-family: "Tajawal","Cairo","Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif; min-height: 100vh; }
-h1,h2,h3 { font-family: "Cairo","Noto Kufi Arabic",system-ui,sans-serif; }
+body { font-family: "Tajawal","Cairo","Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif; min-height: 100vh; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+h1,h2,h3 { font-family: "Cairo","Noto Kufi Arabic",system-ui,sans-serif; line-height: 1.35; letter-spacing: 0; }
 @layer components {
   .btn { @apply inline-flex items-center justify-center gap-2 min-h-tap px-5 rounded-control font-bold bg-primary text-white shadow-1 transition disabled:opacity-50 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
   .btn-ghost { @apply btn bg-surface text-foreground border border-border shadow-none; }
@@ -9,4 +9,25 @@ h1,h2,h3 { font-family: "Cairo","Noto Kufi Arabic",system-ui,sans-serif; }
   .card { @apply bg-surface border border-border rounded-card shadow-1 p-5; }
   .label { @apply block mb-1 text-sm font-bold text-muted; }
   .err { @apply text-danger text-sm mt-1; }
+
+  /* summary tiles */
+  .stat { @apply bg-surface border border-border rounded-card shadow-1 p-4 flex items-center gap-3 transition hover:shadow-2; }
+  .stat-icon { @apply w-11 h-11 rounded-control grid place-items-center bg-primary/10 text-primary shrink-0; }
+  .stat-label { @apply text-[13px] font-bold text-muted block; }
+  .stat-value { @apply text-2xl font-extrabold leading-tight mt-0.5; }
+
+  /* status pill */
+  .pill { @apply inline-flex items-center gap-1 rounded-pill px-3 py-1 text-sm font-bold whitespace-nowrap; }
+
+  /* empty state */
+  .empty { @apply bg-surface border border-border rounded-card shadow-1 text-center px-6 py-10; }
+  .empty-icon { @apply mx-auto w-14 h-14 rounded-full grid place-items-center bg-primary/10 text-primary mb-3; }
+
+  /* list rows that read like a table on wide screens */
+  .row { @apply bg-surface border border-border rounded-card shadow-1 px-4 py-3 flex flex-wrap items-center gap-3 justify-between; }
+  .row + .row { @apply mt-3; }
+  .row-head { @apply hidden md:flex items-center gap-3 px-4 pb-2 text-xs font-bold text-muted; }
+  .num { @apply num-ltr tabular-nums; }
+  .section-title { @apply text-lg font-extrabold; }
+  .divider { @apply border-t border-border; }
 }
