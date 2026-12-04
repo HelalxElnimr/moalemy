@@ -1,0 +1,34 @@
+/* Moalemy design tokens. Colors in light mode are taken verbatim from the spec (section 3).
+   Dark mode values are derived (assumption #5 in PHASE1.md). */
+:root {
+  --navy: 11 23 54;            /* #0B1736 */
+  --primary: 37 99 235;        /* #2563EB Royal Blue */
+  --accent: 6 182 212;         /* #06B6D4 Cyan */
+  --bg: 248 250 252;           /* #F8FAFC */
+  --surface: 255 255 255;      /* #FFFFFF */
+  --border: 226 232 240;       /* #E2E8F0 */
+  --text: 11 23 54;
+  --text-muted: 71 85 105;
+  --success: 22 163 74;        /* #16A34A */
+  --warning: 217 119 6;        /* #D97706 */
+  --danger: 220 38 38;         /* #DC2626 */
+  --radius-card: 16px; --radius-control: 12px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(11 23 54 / .06);
+  --shadow-2: 0 4px 12px rgb(11 23 54 / .08);
+  --shadow-3: 0 12px 32px rgb(11 23 54 / .14);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --tap-min: 48px; --tap-scan: 56px;
+  --font-heading: "Cairo", system-ui, sans-serif;
+  --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
+  --motion-fast: 120ms; --motion-base: 200ms; --ease: cubic-bezier(.2,.8,.2,1);
+}
+.dark {
+  --bg: 8 14 32; --surface: 15 27 58; --border: 38 52 86;
+  --text: 241 245 249; --text-muted: 148 163 184;
+  --primary: 96 150 255; --accent: 34 211 238;
+  --success: 74 222 128; --warning: 251 191 36; --danger: 248 113 113;
+}
+html { direction: rtl; font-family: var(--font-body); font-size: 16px; background: rgb(var(--bg)); color: rgb(var(--text)); }
+h1,h2,h3,h4 { font-family: var(--font-heading); }
+.num-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }   /* phones, amounts */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,1 @@
+{ "functions": { "config/wsgi.py": { "maxDuration": 30 } }, "excludeFiles": "{**/tests/**,**/__pycache__/**,staticfiles/**}" }

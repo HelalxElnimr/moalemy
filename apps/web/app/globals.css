@@ -1,0 +1,12 @@
+@import "./tokens.css";
+@tailwind base; @tailwind components; @tailwind utilities;
+body { font-family: "Tajawal","Cairo","Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif; min-height: 100vh; }
+h1,h2,h3 { font-family: "Cairo","Noto Kufi Arabic",system-ui,sans-serif; }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-tap px-5 rounded-control font-bold bg-primary text-white shadow-1 transition disabled:opacity-50 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
+  .btn-ghost { @apply btn bg-surface text-foreground border border-border shadow-none; }
+  .input { @apply w-full min-h-tap rounded-control border border-border bg-surface px-4 text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary; }
+  .card { @apply bg-surface border border-border rounded-card shadow-1 p-5; }
+  .label { @apply block mb-1 text-sm font-bold text-muted; }
+  .err { @apply text-danger text-sm mt-1; }
+}
